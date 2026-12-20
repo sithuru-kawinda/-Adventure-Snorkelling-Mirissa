@@ -63,11 +63,6 @@ export default function BookingSuccess({ summary, confirmationSent, onReset }: B
         </p>
       )}
 
-      <p className="rounded-xl border border-gold/60 bg-gold/15 px-4 py-3 text-body-md text-ink">
-        <strong>Please note:</strong> your booking is <strong>not confirmed yet</strong>. Our team will contact you at{" "}
-        <span className="break-all font-semibold">{summary.email}</span> or {summary.phone} to confirm availability.
-      </p>
-
       <dl className="grid gap-x-6 gap-y-2 rounded-xl border border-surface-high bg-surface-low p-4 text-body-md sm:grid-cols-2">
         {rows.map(([label, value]) => (
           <div key={label} className="flex flex-col">
