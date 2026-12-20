@@ -11,7 +11,7 @@
  */
 export const bookingConfig = {
   whatsappNumber: "94715278310",
-  ownerEmail: "adventuresnorkellingmirissa@gmail.com",
+  ownerEmail: "whaletourmirissa@gmail.com",
 };
 
 /** True while a value still holds its "YOUR_..." placeholder. */

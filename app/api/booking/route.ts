@@ -81,7 +81,7 @@ export async function POST(request: Request) {
       from: { name: siteConfig.name, address: user },
       to: { name: summary.name, address: summary.email },
       replyTo: bookingConfig.ownerEmail,
-      subject: `We've received your booking request: ${summary.tour} on ${summary.date}`,
+      subject: `Booking request completed: ${summary.tour} on ${summary.date}`,
       text: customerText(summary, notice),
       html: customerHtml(summary, notice),
     });
@@ -131,17 +131,31 @@ function ownerText(s: BookingSummary): string {
     "",
     ...ownerRows(s).map(([label, value]) => `${label}: ${value}`),
     "",
+    ...(customerWhatsAppUrl(s) ? [`Chat with the customer on WhatsApp: ${customerWhatsAppUrl(s)}`, ""] : []),
     "Reply to this email to answer the customer directly. Please confirm availability with them.",
     "(The customer has been sent an automatic 'request received' email.)",
   ].join("\n");
 }
 
+/** wa.me link to the customer's number (digits only; leading 00 removed). Null if it cannot be a WhatsApp number. */
+function customerWhatsAppUrl(s: BookingSummary): string | null {
+  const digits = s.phone.replace(/\D/g, "").replace(/^00/, "");
+  if (digits.length < 8) return null;
+  const text = `Hello ${s.name}, this is ${siteConfig.name}. Thank you for your booking request for ${s.tour} on ${s.date}.`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
 function ownerHtml(s: BookingSummary): string {
+  const wa = customerWhatsAppUrl(s);
   return emailLayout({
     eyebrow: "New booking request",
     title: `${s.tour} · ${s.date}`,
     rows: ownerRows(s),
-    footer: `<p style="margin:0">Reply to this email to answer ${escapeHtml(s.name)} directly. Please confirm availability with the customer.</p>
+    footer: `${
+      wa
+        ? `<a href="${escapeHtml(wa)}" style="display:inline-block;background:#25d366;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:4px;margin:0 0 16px">Chat with ${escapeHtml(s.name)} on WhatsApp</a>`
+        : ""
+    }<p style="margin:0">Reply to this email to answer ${escapeHtml(s.name)} directly. Please confirm availability with the customer.</p>
       <p style="margin:8px 0 0;color:#8a9598">The customer has been sent an automatic “request received” email.</p>`,
   });
 }
@@ -150,7 +164,7 @@ function customerText(s: BookingSummary, notice: Notice): string {
   return [
     `Hi ${s.name},`,
     "",
-    `Thank you for choosing ${siteConfig.name}! We've received your booking request.`,
+    `Thank you for choosing ${siteConfig.name}! Your booking request has been successfully completed and sent to our team.`,
     "",
     "YOUR REQUEST",
     ...customerRows(s).map(([label, value]) => `${label}: ${value}`),
@@ -170,9 +184,9 @@ function customerText(s: BookingSummary, notice: Notice): string {
 function customerHtml(s: BookingSummary, notice: Notice): string {
   const whatsapp = buildWhatsAppUrl(`Hello ${siteConfig.name}, I just sent a booking request for ${s.tour} on ${s.date} (name: ${s.name}).`);
   return emailLayout({
-    eyebrow: "Booking request received",
+    eyebrow: "Booking request completed",
     title: `Thank you, ${s.name}!`,
-    intro: `We've received your booking request for <strong>${escapeHtml(s.tour)}</strong>. Here are the details you sent us.`,
+    intro: `Your booking request for <strong>${escapeHtml(s.tour)}</strong> has been successfully completed and sent to our team. Here are the details you sent us.`,
     rows: customerRows(s),
     footer: `
       <div style="background:#f8f6f1;border-left:3px solid #d4a64a;padding:12px 14px;margin:0 0 16px;color:#0b2a33">

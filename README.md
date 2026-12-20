@@ -21,7 +21,7 @@ Business contact details live in **`config/booking.ts`**:
 ```ts
 export const bookingConfig = {
   whatsappNumber: "94715278310",
-  ownerEmail: "adventuresnorkellingmirissa@gmail.com",
+  ownerEmail: "whaletourmirissa@gmail.com",
 };
 ```
 
