@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Hover styles also apply on touch screens (on tap), so phones get the same feedback as desktop. */
+@custom-variant hover (&:hover);
+
 /*
  * Design tokens: "Deep Lagoon". Warm ivory surfaces, deep teal ink, a sea-glass
  * accent and a sand-gold call to action. Fraunces (display serif) for headings,
