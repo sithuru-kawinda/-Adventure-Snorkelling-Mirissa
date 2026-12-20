@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: "Deep Lagoon". Warm ivory surfaces, deep teal ink, a sea-glass
+ * accent and a sand-gold call to action. Fraunces (display serif) for headings,
+ * Manrope for everything else. Flat, quiet shadows and small radii.
+ */
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Brand palette */
+  --color-gold: #d4a64a;
+  --color-on-gold: #1f1705;
+  --color-sea: #4fb3a9;
+  --color-sea-soft: #e6f0ee;
+  /* Light sea-green for text over dark photos (hero subtitles) */
+  --color-sea-light: #8fe3c7;
+  --color-deep: #0b2a33;
+  --color-lagoon: #0e6670;
+  --color-navy: #061a20;
+  --color-whatsapp: #15803d;
+  --color-whatsapp-bright: #25d366;
+
+  /* Surfaces & text */
+  --color-surface: #ffffff;
+  --color-surface-low: #f8f6f1;
+  --color-surface-mid: #f0ede5;
+  --color-surface-high: #e6e2d7;
+  --color-ink: #0b2a33;
+  --color-ink-muted: #4f5e62;
+  --color-outline: #7a8588;
+  --color-outline-soft: #d4d0c4;
+  --color-danger: #ba1a1a;
+  --color-danger-soft: #ffdad6;
+
+  /* Radii */
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+
+  /* Quiet shadows (every shadow-* utility on the site uses these) */
+  --shadow-md: 0 1px 2px rgb(11 42 51 / 0.05), 0 4px 12px -4px rgb(11 42 51 / 0.08);
+  --shadow-lg: 0 1px 2px rgb(11 42 51 / 0.04), 0 10px 28px -10px rgb(11 42 51 / 0.12);
+  --shadow-xl: 0 2px 4px rgb(11 42 51 / 0.04), 0 18px 40px -14px rgb(11 42 51 / 0.16);
+  --shadow-2xl: 0 24px 60px -20px rgb(11 42 51 / 0.28);
+
+  /* Section spacing */
+  --spacing-section-sm: 64px;
+  --spacing-section-lg: 112px;
+
+  /* Type scale */
+  --text-display-lg: 72px;
+  --text-display-lg--line-height: 76px;
+  --text-display-lg--letter-spacing: -2.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-sm: 42px;
+  --text-display-sm--line-height: 48px;
+  --text-display-sm--letter-spacing: -1px;
+  --text-display-sm--font-weight: 700;
+  --text-headline-lg: 44px;
+  --text-headline-lg--line-height: 52px;
+  --text-headline-lg--letter-spacing: -1px;
+  --text-headline-lg--font-weight: 400;
+  --text-headline-mobile: 32px;
+  --text-headline-mobile--line-height: 38px;
+  --text-headline-mobile--letter-spacing: -0.5px;
+  --text-headline-mobile--font-weight: 400;
+  --text-headline-md: 26px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.3px;
+  --text-headline-md--font-weight: 500;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--font-weight: 500;
+  --text-title-lg: 19px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--font-weight: 500;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 28px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.04em;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.06em;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.08em;
+  --text-label-sm--font-weight: 600;
+
+  /* Motion */
+  --ease-card: cubic-bezier(0.2, 0, 0, 1);
+  --animate-hero-rise: hero-rise 800ms cubic-bezier(0.2, 0, 0, 1) both;
+
+  --animate-marquee: marquee 70s linear infinite;
+  --animate-wa-ring: wa-ring 2.4s ease-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes wa-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@keyframes caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+  }
+
+  /* Fraunces defaults to old-style figures (e.g. a dropped "4"); use even, full-height numbers for prices and stats. */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif {
+    font-feature-settings: "lnum" 1;
+  }
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-on-gold);
+}
+
+/* Subtle card lift */
+.card-lift {
+  transition:
+    transform 300ms var(--ease-card),
+    box-shadow 300ms var(--ease-card),
+    border-color 300ms var(--ease-card);
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Fade-in on scroll. Pure CSS (scroll-driven animations); browsers without
+   support simply show the content with no animation. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+/* Hide the native disclosure marker on FAQ <summary> */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Horizontal strips that stay swipeable but hide the browser scrollbar */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
