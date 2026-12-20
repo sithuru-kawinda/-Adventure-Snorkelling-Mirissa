@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Marketing and booking website for **Adventure Snorkelling Mirissa**, an ocean-tour business in Mirissa, Sri Lanka. The visual design comes from five HTML mockups the owner supplied (homepage, about, tour packages, gallery, contact): sticky navbar and section structure. The look has since been redesigned (see Styling).
+Marketing and booking website for **Sri Lanka Whale Tour Mirissa**, an ocean-tour business in Mirissa, Sri Lanka. The visual design comes from five HTML mockups the owner supplied (homepage, about, tour packages, gallery, contact): sticky navbar and section structure. The look has since been redesigned (see Styling).
 
 **Mostly static.** Pages prerender as static content. The only server code is two owner-approved route handlers that e-mail via Gmail (nodemailer): `POST /api/booking` (booking form) and `POST /api/contact` (general Contact-page form). Both share `lib/mailer.ts` (`getMailer`, per-IP `isRateLimited`, branded `emailLayout`), send the owner e-mail first (required for a 200) and then a best-effort copy to the visitor (`customerEmailSent`). Don't add other API routes, server actions, a database or a custom server without asking. WhatsApp is reached with `wa.me` links.
 

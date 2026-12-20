@@ -1,14 +1,14 @@
 import { bookingConfig, isPlaceholder } from "./booking";
 
 export const siteConfig = {
-  name: "Adventure Snorkelling Mirissa",
+  name: "Sri Lanka Whale Tour Mirissa",
   tagline: "Mirissa • Sri Lanka",
   location: "Mirissa, Sri Lanka",
   /** Full postal address, shown on the contact page and in the footer. */
   address: "538/C/4, Magalakoratuwa, Thalaramba, Kamburugamuwa, Sri Lanka",
   description:
     "Discover unforgettable ocean adventures in Mirissa, Sri Lanka. Whale & dolphin snorkeling, turtle snorkeling, scuba diving and deep-sea fishing tours.",
-  logo: "/images/brand-logo-white.png",
+  logo: "/images/logo-whale-tour.png",
   /** Public URL of the deployed site (used for social-share links). Set NEXT_PUBLIC_SITE_URL when deploying. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 };

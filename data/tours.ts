@@ -208,7 +208,7 @@ export const tours: Tour[] = [
       tone: "promise",
       title: "Our turtle promise",
       body: [
-        "Adventure Snorkelling Mirissa advertises turtle sightings on this tour as 100% guaranteed. This is our business's own promise to you.",
+        "Sri Lanka Whale Tour Mirissa advertises turtle sightings on this tour as 100% guaranteed. This is our business's own promise to you.",
       ],
     },
     heroVideo: cdn("/videos/turtle-seabed.mp4"),

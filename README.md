@@ -1,4 +1,4 @@
-# Adventure Snorkelling Mirissa website
+# Sri Lanka Whale Tour Mirissa website
 
 A Next.js site for an ocean adventure business in Mirissa, Sri Lanka. Pages are prerendered static content; the only server code is one API route (`app/api/booking/route.ts`) that e-mails booking requests to the owner through Gmail. Every page has WhatsApp links.
 

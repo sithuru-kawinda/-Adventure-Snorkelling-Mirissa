@@ -54,16 +54,16 @@ export default function HomePage() {
             Book Your Adventure
           </Link>
         </div>
-      <dl className="mt-8 grid w-full max-w-2xl grid-cols-2 gap-x-8 gap-y-5 border-t border-white/25 pt-6 text-center sm:grid-cols-4">
+        <dl className="mt-8 grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/20 bg-white/15 shadow-xl shadow-black/20 backdrop-blur-md sm:grid-cols-4">
           {[
             ["6:30 AM", "Whale & dolphin trips"],
             ["Max 4", "Guests per whale boat"],
             ["$10", "Turtle snorkeling"],
             ["GoPro", "Included on snorkel & dive"],
           ].map(([value, label]) => (
-            <div key={label} className="flex flex-col gap-1">
-              <dt className="order-2 text-body-sm text-white/70">{label}</dt>
-              <dd className="order-1 text-headline-sm font-bold text-gold tabular-nums">{value}</dd>
+            <div key={label} className="flex flex-col items-center justify-center gap-1 bg-deep/55 px-3 py-4 text-center sm:py-5">
+              <dd className="order-1 font-serif text-headline-sm leading-none text-gold lining-nums tabular-nums sm:text-headline-md">{value}</dd>
+              <dt className="order-2 text-label-sm uppercase tracking-wider text-white/75">{label}</dt>
             </div>
           ))}
         </dl>
